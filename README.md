@@ -281,7 +281,7 @@ Building a Chesto app will depend on what platform is being targeted. In general
 A container is available at [fortheusers/sealeo](https://github.com/fortheusers/sealeo) which has all the dependencies pre-installed for building Chesto apps for all supported platforms. It can be ran via Docker like:
 
 ```
-docker run -v $(pwd):/code -it ghcr.io/fortheusers/sealeo:evo /bin/bash
+docker run -v $(pwd):/code -it ghcr.io/fortheusers/sealeo:vita /bin/bash
 make pc   # or other platform
 ```
 

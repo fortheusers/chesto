@@ -24,8 +24,10 @@ jobs:
             ext: 3dsx
           - platform: wii
             ext: dol
+          - platform: vita
+            ext: vpk
     container:
-      image: ghcr.io/fortheusers/sealeo:evo
+      image: ghcr.io/fortheusers/sealeo:vita
     steps:
     - uses: actions/checkout@main
       with:

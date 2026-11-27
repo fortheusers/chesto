@@ -13,7 +13,7 @@ CCXX	= $(PREFIX)-g++
 ASFLAGS += $(CFLAGS)
 OBJS += $(OFILES)
 
-CFLAGS += -DUSE_FILE32API
+CFLAGS += -DUSE_FILE32API -DVITA
 
 LDFLAGS += -L/root/.cache/vitasdk/arm-vita-eabi/lib -lSDL2_ttf -lfreetype -lbz2 -lpng16 -lm -lSDL2_image -lwebpdemux -lwebp -lm -lsharpyuv -lSDL2_gfx -lSDL2_mixer -lSDL2 -lSceGxm_stub -lSceDisplay_stub -lSceCtrl_stub -lSceAppMgr_stub -lSceAppUtil_stub -lSceAudio_stub -lSceAudioIn_stub -lSceCommonDialog_stub -lSceTouch_stub -lSceHid_stub -lSceMotion_stub -lScePower_stub -lm -lopusfile -lopus -lm -lvorbisfile -lvorbis -logg -lmodplug -lstdc++ -lxmp-lite -lcurl -Wl,--allow-multiple-definition -lminizip -llzma -lppmd -lgcc -lc -lSceRtc_stub -lSceSysmem_stub -lSceKernelThreadMgr_stub -lSceKernelModulemgr_stub -lSceIofilemgr_stub -lSceProcessmgr_stub -lSceLibKernel_stub -lSceNet_stub -lSceNetCtl_stub -lSceSysmodule_stub -lssl -lcrypto -lpthread -lz -lzstd -lgcc -lc -lSceRtc_stub -lSceSysmem_stub -lSceKernelThreadMgr_stub -lSceKernelModulemgr_stub -lSceIofilemgr_stub -lSceProcessmgr_stub -lSceLibKernel_stub -lSceNet_stub -lSceNetCtl_stub -lSceSysmodule_stub -lssl -lcrypto -lz -lzstd
 
