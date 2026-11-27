@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - main
+      - vita
   pull_request:
     branches:
       - main
+      - vita
 
 jobs:
   all:
