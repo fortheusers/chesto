@@ -15,6 +15,7 @@ GIT_HASH    ?= $(shell git rev-parse --short HEAD)
 
 APP_VERSION ?= 0.0.0
 APP_NAME    ?= $(APP_TITLE)
+APP_4CHAR   ?= CHST
 
 ICON_JPG    ?= $(PWD)/resin/res/icon.jpg
 ICON_PNG    ?= $(PWD)/assets/icon.png
@@ -33,7 +34,7 @@ ifeq (,$(MAKECMDGOALS))
 all:
 	@echo "This is a Chesto app! For more information see: https://github.com/fortheusers/chesto"
 	@echo "No targets were specified, try:\n\tmake <target>"
-	@echo "Where <target> is one of: pc, wiiu, switch, 3ds, wii"
+	@echo "Where <target> is one of: pc, wiiu, switch, 3ds, wii, vita"
 endif
 
 # common variables that all the makefiles will need, and can be appended to by the toplevel
@@ -42,7 +43,7 @@ SOURCES   += libs/chesto/src
 INCLUDES  += libs/chesto/src
 
 # for resin platform (non-PC), include some needed vars
-ifeq (,$(findstring pc,$(MAKECMDGOALS)))
+ifeq (,$(findstring pc,$(MAKECMDGOALS))$(findstring vita,$(MAKECMDGOALS)))
 SOURCES   += libs/chesto/libs/resinfs/source
 INCLUDES  += libs/chesto/libs/resinfs/include
 endif
@@ -108,8 +109,13 @@ ifeq (wii,$(MAKECMDGOALS))
 include $(HELPERS)/Makefile.wii
 endif
 
+ifeq (vita,$(MAKECMDGOALS))
+include $(HELPERS)/Makefile.vita
+endif
+
 .PHONY: clean
 clean:
 	$(shell rm -rf build_3ds build_wii build_wiiu build_switch)
+	$(shell rm -f *.vpk *.velf eboot.bin)
 	$(shell find . -name "*.o" -exec rm {} \;)
 	@echo "It is done."

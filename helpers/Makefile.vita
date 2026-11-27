@@ -1,0 +1,43 @@
+PROJECT_TITLEID = $(APP_4CHAR)10000
+PROJECT_TITLE = $(APP_TITLE)
+TARGET_BIN = $(BINARY)
+
+VITASDK ?= /usr/local/vitasdk
+PATH += :$(VITASDK)/bin
+
+include $(HELPERS)/Makefile.sdl2
+
+PREFIX  = arm-vita-eabi
+CC      = $(PREFIX)-gcc
+CCXX	= $(PREFIX)-g++
+ASFLAGS += $(CFLAGS)
+OBJS += $(OFILES)
+
+CFLAGS += -DUSE_FILE32API
+
+LDFLAGS += -L/root/.cache/vitasdk/arm-vita-eabi/lib -lSDL2_ttf -lfreetype -lbz2 -lpng16 -lm -lSDL2_image -lwebpdemux -lwebp -lm -lsharpyuv -lSDL2_gfx -lSDL2_mixer -lSDL2 -lSceGxm_stub -lSceDisplay_stub -lSceCtrl_stub -lSceAppMgr_stub -lSceAppUtil_stub -lSceAudio_stub -lSceAudioIn_stub -lSceCommonDialog_stub -lSceTouch_stub -lSceHid_stub -lSceMotion_stub -lScePower_stub -lm -lopusfile -lopus -lm -lvorbisfile -lvorbis -logg -lmodplug -lstdc++ -lxmp-lite -lcurl -Wl,--allow-multiple-definition -lminizip -llzma -lppmd -lgcc -lc -lSceRtc_stub -lSceSysmem_stub -lSceKernelThreadMgr_stub -lSceKernelModulemgr_stub -lSceIofilemgr_stub -lSceProcessmgr_stub -lSceLibKernel_stub -lSceNet_stub -lSceNetCtl_stub -lSceSysmodule_stub -lssl -lcrypto -lpthread -lz -lzstd -lgcc -lc -lSceRtc_stub -lSceSysmem_stub -lSceKernelThreadMgr_stub -lSceKernelModulemgr_stub -lSceIofilemgr_stub -lSceProcessmgr_stub -lSceLibKernel_stub -lSceNet_stub -lSceNetCtl_stub -lSceSysmodule_stub -lssl -lcrypto -lz -lzstd
+
+vita: $(TARGET_BIN).vpk
+
+%.vpk: eboot.bin
+	vita-mksfoex -s TITLE_ID=$(PROJECT_TITLEID) "$(PROJECT_TITLE)" out.sfo
+	vita-pack-vpk -s out.sfo -a assets/icon.png=sce_sys/icon0.png -b eboot.bin $@
+	zip -ur $(TARGET_BIN).vpk ./resin
+
+eboot.bin: $(TARGET_BIN).velf
+	vita-make-fself $< eboot.bin
+
+%.velf: %.elf
+	vita-elf-create $< $@
+
+%.elf: $(OBJS)
+	 $(CCXX) $(CFLAGS) $^ $(LIBS) -o $@ $(LDFLAGS)
+
+%.o: %.c
+	$(CCXX) $(CFLAGS) $(CXXFLAGS) $(INCLUDE) $< -c -o $@ -fstack-protector-all
+
+%.o: %.cpp
+	$(CCXX) $(CFLAGS) $(CXXFLAGS) $(INCLUDE) $< -c -o $@ -fstack-protector-all
+	
+$(info $(CFILES))
+$(info $(CPPFILES))
